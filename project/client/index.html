@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageLoader — быстрая загрузка веб-страниц</title>
+  <link rel="stylesheet" href="/client/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ─── Шапка ──────────────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="header__badge">PageLoader v1.0</div>
+    <h1 class="header__title">
+  Программа быстрого<br>
+  <span>скачивания</span> страниц
+</h1>
+      <p class="header__subtitle">
+        // Node.js · Promise.all · AbortController · Retry ×3
+      </p>
+    </header>
+
+    <main>
+
+      <!-- ─── Панель ввода ───────────────────────────────────────────── -->
+      <div class="input-panel">
+
+        <label class="label" for="urlInput">
+          <svg class="label__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13z"/>
+            <path d="M5.5 8h5M8 5.5v5"/>
+          </svg>
+          URL-адреса для загрузки
+        </label>
+
+        <textarea
+          id="urlInput"
+          class="textarea"
+          rows="6"
+          placeholder="https://example.com&#10;https://another-site.org&#10;https://third-page.net"
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+
+        <div class="controls">
+          <button id="downloadBtn" class="btn btn--primary">
+            <span class="btn__spinner"></span>
+            <span class="btn__text">Загрузить страницы</span>
+          </button>
+          <button id="clearBtn" class="btn btn--secondary">
+            Очистить
+          </button>
+        </div>
+
+        <p class="hotkey-hint">
+          <kbd>Ctrl</kbd> + <kbd>Enter</kbd> — запустить загрузку
+        </p>
+
+        <!-- Сообщение об ошибке валидации -->
+        <p id="validationMsg" class="validation-msg" hidden></p>
+      </div>
+
+      <!-- ─── Прогресс ────────────────────────────────────────────────── -->
+      <div id="progressPanel" class="progress-panel" hidden>
+        <div class="progress-header">
+          <span class="progress-label">Выполнение</span>
+          <span id="progressPct" class="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="progressText" class="progress-status">Подготовка...</p>
+      </div>
+
+      <!-- ─── Результаты ──────────────────────────────────────────────── -->
+      <div id="resultsPanel" class="results-panel" hidden>
+
+        <div class="results-header">
+          <span class="results-title">// Результаты загрузки</span>
+          <div class="stats">
+            <div class="stats__item stats__item--success">
+              <span id="successCount" class="stats__count">0</span>
+              <span class="stats__label">OK</span>
+            </div>
+            <div class="stats__item stats__item--error">
+              <span id="errorCount" class="stats__count">0</span>
+              <span class="stats__label">ERR</span>
+            </div>
+            <div class="stats__item stats__item--total">
+              <span id="totalCount" class="stats__count">0</span>
+              <span class="stats__label">ALL</span>
+            </div>
+          </div>
+        </div>
+
+        <ul id="resultsList" class="results-list"></ul>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/client/app.js"></script>
+</body>
+</html>

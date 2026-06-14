@@ -1,0 +1,847 @@
+<html>
+
+<head>
+    <title>Вход на сайт | СЭО</title>
+    <meta name="viewport" content="width=device-width, user-scalable=no" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+    <meta name="keywords" content="lms, сэо, lms бгуир, вход, лмс, lms bsuir, сэо бгуир, бгуир,  дистанционка, до, сдо, до бгуир, црдо">
+    <meta name="description" content="Вход в систему СЭО.">
+    <meta name="google-site-verification" content="Os-IvCE01tqe0r3eLuOPO-mKG6JJ8uovJYwy71LMcf4" />
+    <meta name="yandex-verification" content="34f943fb07d72fe3" />
+
+    <style>
+
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background-color:  #EAEBEE;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #324F73;
+            border-radius: 5px;
+        }
+
+        body {
+            background: #EAEBEE;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            min-height: 100vh;
+
+        }
+
+        p {
+            margin: 0;
+        }
+
+        form {
+            box-sizing: border-box;
+        }
+
+        a {
+            color: #324F73;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding-bottom: 5px;
+
+        }
+
+        h3{
+            margin: 0;
+        }
+
+        details {
+            font-size: 1.05em;
+            margin-bottom: 7px;
+            transition: height 0.3s ease-in-out;
+        }
+
+        details>summary::before {
+            content: "";
+            background: url("../pix/chevron-right-solid.svg");
+            background-size: contain;
+            width: 0.4em;
+            height: 0.6em;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        details>summary {
+            list-style: none;
+            -webkit-appearance: none;
+        }
+
+        /* основные элементы  */
+
+        .login-container {
+            width: 1000px;
+            height: auto;
+            min-height: 455px;
+            background-color: white;
+            display: grid;
+            grid-template-columns: 40% 60%;
+            margin: 3vh 0;
+        }
+
+        .image-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            border-right: 2px solid #EAEBEE;
+        }
+
+        .form-container {
+            padding: 3vh 5vh;
+        }
+
+        .vertical-line {
+            background-color: #EAEBEE;
+            height: 60vh;
+            width: 1px;
+        }
+
+        /* работа с изображением */
+
+        .form-image {
+            width: 380px;
+        }
+
+        .logo-image {
+            width: 300px;
+            height: 50px;
+
+        }
+
+        .form-title {
+            color: #324F73;
+            font-size: 1.3em;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* работа с формой */
+
+        .input-form {
+            height: 100%;
+            width: 100%;
+            border-color: transparent;
+            padding: 0;
+        }
+
+        .input-container {
+            position: relative;
+            box-sizing: border-box;
+            height: 38px;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            border: solid 1px #EAEBEE;
+            margin-bottom: 13px;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 11px;
+            transform: translateY(-50%);
+            color: white;
+        }
+
+        input:autofill{
+			font-family: "Roboto";
+			font-size: 1.1em; 
+            border-radius: 10px;
+			-webkit-box-shadow: 0 0 0 1000px white inset;
+            border: solid 2px #EAEBEE;
+		}
+
+		input:autofill:focus{
+			border: solid 2px #EAEBEE;
+		}
+
+        input:focus {
+            outline: none;
+        }
+
+        .input-container input[type="text"],
+        input[type="password"] {
+            padding-left: 15px;
+            font-size: 1.1em;
+            font-family: "Roboto", sans-serif;
+            font-weight: 300;
+        }
+
+        .icon-container {
+            background-color: #EAEBEE;
+            width: 40px;
+            height: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .button-submit {
+            background-color: #324F73;
+            color: white;
+            height: 38px;
+            width: 40%;
+            font-size: 1.2em;
+            border-color: transparent;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .logo-mini-image {
+            width: 100px;
+            display: none;
+            margin: 0 auto 15px;
+        }
+
+        .help-text {
+            background-color: #EAEBEE;
+            border-radius: 10px;
+            padding: 5px 13px;
+            font-size: 0.9em;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        .help-text>p {
+            margin: 6px 0;
+        }
+
+        .icon {
+            position: absolute;
+            top: 50%;
+            right: 80px;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        .icon i {
+            font-size: 1em;
+            color: #324F73;
+            background: white;
+        }
+
+        #error-container{
+            height: 30px;
+            background-color: #f4cec5;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: none;
+            padding-left: 15px;
+            font-size: 0.9em;
+        }        
+
+        .select-language {
+            background: transparent;
+            font-family: "Roboto", sans-serif;
+            border: none;
+        }
+
+        .cookie-button {
+            border-radius: 10px;
+            background: #dcdcdc;
+            border: none;
+            height: 30px;
+        }
+
+        /* работа с модальным окном */
+
+        .hystmodal {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .hystmodal__wrap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            width: 40%;
+            height: auto;
+            overflow-y: auto;
+        }
+
+        .hystmodal__window {
+            font-family: "Roboto";      
+            font-size: 1em;  
+            display: block;
+           
+        }
+
+        .hystmodal__close {
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .modal-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .modal-button-container{
+            display: flex;
+            justify-content: right;
+        }
+
+        #modal-button{
+            background-color: #324F73;
+            color: white;
+            height: 30px;
+            width: 20%;
+            border-color: transparent;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .modal-icon:hover{
+            color: red;
+        }
+
+        .cookie-text{
+            margin: 5px 0;
+        }
+
+
+        /* медиа-запросы */
+        @media all and (orientation: landscape) and (max-width: 1200px) and (min-width: 600px){
+            .login-container{
+                width: 90vw;
+                min-height: 200px;
+                grid-template-columns: repeat(1, 1fr);
+                height: fit-content;
+            }
+           
+            main{
+                height: fit-content;
+            }
+
+            .image-container {
+                display: none;
+            }
+
+            .form-container{
+                height: fit-content;
+            }
+
+            .logo-mini-image {
+                display: block;
+            }
+
+            body{
+                align-items: unset;
+                height: auto;
+            }
+
+            .form-title {
+                font-size: 1.2em;
+            }
+
+            .hystmodal__wrap {
+                max-height: 90vh;
+                width: 80%;
+            }
+
+            .hystmodal__window {
+                font-size: 0.9em;  
+            }
+        }
+    
+        @media (max-height: 400px) {
+            footer {
+                position: unset;
+            }
+
+            body {
+                height: 102vh;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .hystmodal__wrap {
+                width: 80%;
+                max-height: 80vh;  
+            }
+
+            .hystmodal__window {
+                font-size: 0.8em;  
+            }
+        }
+
+          @media all and (orientation: portrait) and (max-width: 1200px) and (min-width: 600px) {
+            .image-container {
+                display: none;
+            }
+            body{
+                align-items: unset;
+                height: auto;
+            }
+
+            .input-container {
+                height: 35px;
+                margin-bottom: 15px;
+            }
+
+            .login-container {
+                grid-template-columns: repeat(1, 1fr);
+                width: 80vw;
+            }
+
+            .input-container input[type="text"],
+            input[type="password"] {
+                padding-left: 8px;
+                font-size: 1.2em;
+            }
+
+            details {
+                font-size: 1em;
+            }
+
+            .button-submit {
+                font-size: 1.2em;
+                width: 100%;
+                height: 35px;
+            }
+
+            .help-text {
+                font-size: 0.9em;
+        
+            }
+
+            .logo-mini-image {
+                display: block;
+            }
+
+            .form-container{
+                height: fit-content;
+            }
+
+            .form-title {
+                font-size: 1.2em;
+            }
+            
+            footer {
+                position: unset;
+            }
+
+            body {
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+            } 
+
+            .hystmodal__wrap {
+                width: 80%;
+                max-height: 80vh; 
+            }
+
+            .hystmodal__window {
+                font-size: 0.9em;  
+            }
+        }
+
+        @media (max-width: 600px) and (min-width: 350px) {
+            .image-container {
+                display: none;
+            }
+
+            .input-container {
+                height: 33px;
+                margin-bottom: 13px;
+            }
+
+            body{
+                align-items: unset;
+                height: auto;
+            }
+
+            .login-container {
+                grid-template-columns: repeat(1, 1fr);
+                width: 90vw;
+                min-height: fit-content;
+            }
+
+            .help-text {
+                font-size: 0.9em;
+            }
+
+            footer {
+                position: unset;
+            }
+
+            body {
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+            } 
+
+            .input-container input[type="text"],
+            input[type="password"] {
+                padding-left: 8px;
+                font-size: 1em;
+
+            }
+
+            .button-submit {
+                font-size: 1em;
+                width: 100%;
+                height: 33px;
+
+            }
+
+            details {
+                font-size: 0.9em;
+            }
+
+            .logo-mini-image {
+                display: block;
+            }
+
+            .form-container{
+                height: fit-content;
+            }
+
+            .form-title {
+                font-size: 1.05em;
+                text-align: center;
+            }
+
+            .hystmodal__wrap {
+                width: 80%;
+                max-height: 80vh;
+            }
+
+            .hystmodal__window{
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .login-container {
+                display: none;
+            }
+
+            .hystmodal{
+                display:none;
+            }
+
+            footer{
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="login-container">
+            <div class="image-container">
+                <img class="form-image" src="../pix/LMS.png">
+            </div>
+            <div class="form-container">
+                <img class="logo-mini-image" src="../pix/bsuir.png">
+                <h1 class="form-title" id="form-title">Система электронного обучения</h1>
+                <div id="error-container"><p id="error-message"></p></div>
+                <FORM action="https://lms.bsuir.by/login/index.php" method="POST">
+
+                    <div class="input-container">
+                        <input class="input-form" id="input-login" type=text name="username" placeholder="Логин" maxlength="60">
+                        <div class="icon-container">
+                            <i class="input-icon fa-solid fa-lg fa-user"></i>
+                        </div>
+
+                        <br>
+                    </div>
+                    <div class="input-container">
+                        <input class="input-form" id="input-password" type=password name="password" placeholder="Пароль" maxlength="60">
+                        
+                        <span class="icon" id="togglePassword">
+                            <i class="input-icon fa-regular fa-eye-slash"></i>
+                        </span>
+                        <div class="icon-container">
+                            <i class="input-icon fa-solid fa-lg fa-lock"></i>
+                        </div>
+                    </div>
+                    <INPUT class="button-submit" id="button-submit" type="SUBMIT" value="Вход">
+                </FORM>
+                <details id="details1">
+                    <summary class="sum" id='summary1'>Вы в первый раз на нашем сайте?</summary>
+                    <div class="help-text">
+                        <p id="details1-text1">Учетные данные для авторизации аналогичны тем, которые используются для доступа к
+                            <a href="https://iis.bsuir.by/" target="_blank">ИИС «БГУИР: Университет»</a>.
+                        </p>
+                        <p id="details1-text2">
+                        Логин для студентов – номер студенческого билета, для преподавателей — имя почтового ящика БГУИР без @bsuir.by.
+                        </p>
+                    </div>
+                </details>
+                <details id="details2">
+                    <summary id='summary2' >Что делать, если логин/пароль не работают? </summary>
+                    <div class="help-text">
+                        <p id="details2-text1">В случае возникновения проблем со входом необходимо 
+                            <a href="https://iis.bsuir.by/password-recovery" target="_blank">восстановить пароль</a> в ИИС «БГУИР: Университет».
+                        </p>
+                        <p id="details2-text2">
+                            Если самостоятельно сбросить пароль не удалось, воспользуйтесь пунктом &laquoВосстановление
+                            пароля&raquo в
+                            <a href="https://courses.bsuir.by/support.html" target="_blank">форме связи с техподдержкой</a>.
+                        </p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <select class="select-language" id="select-language">
+            <option value="ru" selected>Русский (ru)</option>
+            <option value="en">English (en)</option>
+            <option value="blr">Беларуская (be)</option>
+        </select>
+        <button class="cookie-button" id="cookie-button">Уведомление о файлах cookies</button>
+    </footer>
+
+    <div class="hystmodal" id="myModal" >
+        <div class="hystmodal__wrap">
+            <div class="hystmodal__window" role="dialog" >
+                <div class="modal-header">
+                    <h3 id="modal-header">В Вашем браузере должен быть разрешен прием cookies</h1>
+                    <!-- <button class="hystmodal__close" > -->
+                        <i class="hystmodal__close modal-icon fa-solid fa-xmark"></i>
+                    <!-- </button> -->
+                </div>
+                <p class="cookie-text" id="modal-text1">На этом сайте используется два файла cookie:</p>
+                <p class="cookie-text" id="modal-text2">Строго необходимым является файл cookie для сеансов, обычно называемый MoodleSession. Вы должны разрешить использование этого файла cookie в своем браузере, чтобы обеспечить непрерывность при переходах и оставаться в системе при просмотре сайта. Когда вы выходите из системы или закрываете браузер, этот файл cookie уничтожается (в вашем браузере и на сервере).
+                </p>
+                <p class="cookie-text" id="modal-text3">
+                    Другой файл cookie предназначен исключительно для удобства и обычно называется MOODLEID или аналогично. Он используется для сохранения вашего логина в браузере. Это означает, что когда вы вернетесь на этот сайт, поле логин на странице входа уже будет заполнено. Можно отказаться от использования этого файла cookie, но тогда вам придется каждый раз при открытии сайта вводить свой логин заново.
+                </p>
+                <div class="modal-button-container">
+                    <button class="hystmodal__close" id="modal-button">Ok</button>
+                </div>  
+                
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const details1 = document.getElementById('details1');
+        const details2 = document.getElementById('details2');
+
+        const passwordInput = document.getElementById("input-password");
+        const togglePasswordIcon = document.getElementById("togglePassword");
+        const eyeIcon = togglePasswordIcon.querySelector('i'); 
+
+        const savedLang = localStorage.getItem('selectedLang');
+        const selectLanguage = document.getElementById('select-language');
+
+        const elementsToTranslate = document.querySelectorAll(
+            '.sum, p, input, h1, h3, .help-text, a, summary, button'
+        )
+        const detailsElements = document.querySelectorAll('details');
+
+        const modal = document.getElementById('myModal');
+        const openModalButton = document.getElementById('cookie-button'); 
+
+        const translations = {
+            "ru": {
+                "form-title": "Система электронного обучения",
+                "input-login": "Логин",
+                "input-password": "Пароль",
+                "button-submit": "Вход",
+                "summary1": "Вы в первый раз на нашем сайте?",
+                "details1-text1": "Учетные данные для авторизации аналогичны тем, которые используются для доступа к <a href=\"https://iis.bsuir.by/\" target=\"_blank\">ИИС «БГУИР: Университет»</a>.",               
+                 "details1-text2": "Логин для студентов – номер студенческого билета, для преподавателей — имя почтового ящика БГУИР без @bsuir.by.",
+                "summary2": "Что делать, если логин/пароль не работают?",
+                "details2-text1": "В случае возникновения проблем со входом необходимо <a href=\"https://iis.bsuir.by/password-recovery\" target=\"_blank\">восстановить пароль</a> в ИИС «БГУИР: Университет».",
+                "details2-text2": "Если самостоятельно сбросить пароль не удалось, воспользуйтесь пунктом &laquoВосстановление пароля&raquo в <a href=\"https://courses.bsuir.by/support.html\" target=\"_blank\">форме связи с техподдержкой</a>.",
+                "cookie-button": "Уведомление о файлах cookies",
+                "modal-header":"В Вашем браузере должен быть разрешен прием cookies",
+                "modal-text1":"На этом сайте используется два файла cookie:",
+                "modal-text2":"Строго необходимым является файл cookie для сеансов, обычно называемый MoodleSession. Вы должны разрешить использование этого файла cookie в своем браузере, чтобы обеспечить непрерывность при переходах и оставаться в системе при просмотре сайта. Когда вы выходите из системы или закрываете браузер, этот файл cookie уничтожается (в вашем браузере и на сервере).",
+                "modal-text3":"Другой файл cookie предназначен исключительно для удобства и обычно называется MOODLEID или аналогично. Он используется для сохранения вашего логина в браузере. Это означает, что когда вы вернетесь на этот сайт, поле логин на странице входа уже будет заполнено. Можно отказаться от использования этого файла cookie, но тогда вам придется каждый раз при открытии сайта вводить свой логин заново.",
+                "modal-button": "Ок"
+            },
+            "en": {
+                "form-title": "E-Learning System",
+                "input-login": "Login",
+                "input-password": "Password",
+                "button-submit": "Login",
+                "summary1": "Are you new to our website?",
+                "details1-text1": "The authorization credentials are the same as those used to access the  <a href=\"https://iis.bsuir.by/\" target=\"_blank\">IIS «BSUIR: University»</a>.",
+                "details1-text2": "Login for students - student ID number, for teachers - the name of the BSUIR mailbox without @bsuir.by.",
+                "summary2": "What to do if login/password does not work?",
+                "details2-text1": "If you have problems logging in, you need to <a href=\"https://iis.bsuir.by/password-recovery\" target=\"_blank\">restore your password</a> in the IIS «BSUIR: University».",
+                "details2-text2": "If you are unable to reset your password yourself, use the \"Password Recovery\" item in the contact form with <a href=\"https://courses.bsuir.by/support.html\" target=\"_blank\">technical support</a>.",
+                "cookie-button": "Cookies notification", 
+                "modal-header":"Cookies must be enabled in your browser",
+                "modal-text1":"Two cookies are used on this site:",
+                "modal-text2":"The essential one is the session cookie, usually called MoodleSession. You must allow this cookie in your browser to provide continuity and to remain logged in when browsing the site. When you log out or close the browser, this cookie is destroyed (in your browser and on the server).",
+                "modal-text3":"The other cookie is purely for convenience, usually called MOODLEID or similar. It just remembers your username in the browser. This means that when you return to this site, the username field on the login page is already filled in for you. It is safe to refuse this cookie - you will just have to retype your username each time you log in.",
+                 "modal-button": "Ok"
+            },
+            "blr": {
+                "form-title": "Сістэма электроннага навучання",
+                "input-login": "Увайсці",
+                "input-password": "Пароль",
+                "button-submit": "Увайсці",
+                "summary1": "Вы ўпершыню на нашым сайце?",
+                "details1-text1": "Дадзеныя для аўтарызацыі аналагічныя тым, якія выкарыстоўваюцца для доступу да <a href=\"https://iis.bsuir.by/\" target=\"_blank\">ІІС «БДУІР: Універсітэт»</a>.",
+                "details1-text2": "Уваход для студэнтаў - нумар студэнцкага білета, для выкладчыкаў - імя паштовай скрыні БДУІР без @bsuir.by.",
+                "summary2": "Што рабіць, калі лагін/пароль не працуюць?",
+                "details2-text1": "У выпадку ўзнікнення праблем з уваходам неабходна <a href=\"https://iis.bsuir.by/password-recovery\" target=\"_blank\">аднавіць пароль</a> у ІІС «БДУІР: Універсітэт».",
+                "details2-text2": "Калі самастойна скінуць пароль не атрымалася, скарыстайцеся пунктам &laquoАднаўленне пароля&raquo  у <a href=\"https://courses.bsuir.by/customforms/support.html\" target=\"_blank\">форме сувязі з тэхпадтрымкай</a>.",
+                "cookie-button": "Апавяшчэнне аб файлах cookies",
+                "modal-header":"У вашым браўзэры павінен быць дазволены прыём cookies",
+                "modal-text1":"На гэтым сайце выкарыстоўваецца два файлы cookie:",
+                "modal-text2":"Строга неабходным з'яўляецца файл cookie для сеансаў, звычайна званы MoodleSession. Вы павінны дазволіць выкарыстанне гэтага cookie ў вашым браўзэры, каб забяспечыць бесперапыннасць пры пераходах і заставацца ў сістэме пры праглядзе сайта. Калі вы выходзіце з сістэмы або зачыняеце браўзэр, гэты файл cookie знішчаецца (у вашым браўзэры і на серверы).",
+                "modal-text3":"Іншы файл cookie прызначаны выключна для зручнасці і звычайна называецца MOODLEID або аналагічна. Ён выкарыстоўваецца для захавання вашага лагіна ў браўзэры. Гэта азначае, што калі вы вернецеся на гэты сайт, поле лагін на старонцы ўваходу ўжо будзе запоўнена. Можна адмовіцца ад выкарыстання гэтага файла cookie, але тады вам прыйдзецца кожны раз пры адкрыцці сайта ўводзіць свой лагін нанова.",
+                 "modal-button": "Ок"
+        
+            }
+        };
+
+        
+
+        details1.addEventListener('click', function () {
+            details2.open = false;
+        });
+
+        details2.addEventListener('click', function () {
+            details1.open = false;
+        });
+
+        togglePasswordIcon.addEventListener("click", () => {
+    
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.classList.remove("fa-eye-slash");
+            eyeIcon.classList.add("fa-eye"); 
+        } else {
+            passwordInput.type = "password";
+            eyeIcon.classList.remove("fa-eye");
+            eyeIcon.classList.add("fa-eye-slash");
+        }
+        });
+        
+        if (savedLang) {
+            selectLanguage.value = savedLang;
+            translatePage(savedLang);
+        }
+        function translatePage(lang) {
+            console.log(elementsToTranslate)
+            elementsToTranslate.forEach(element => {
+                if (element.tagName === 'SUMMARY' ) {
+                    element.textContent = translations[lang][element.id];
+                } else if (element.tagName === 'P' || element.tagName === 'H1' || element.tagName === 'H3') {
+                    element.innerHTML = translations[lang][element.id];
+                } else if (element.tagName === 'INPUT' && element.type === 'text' || element.type === 'password') {
+                    element.placeholder = translations[lang][element.id];
+                } else if (element.tagName === 'INPUT' && element.type === 'submit' ) {
+                    element.value = translations[lang][element.id];
+                }
+                else if(element.tagName === 'BUTTON'){
+                    element.textContent = translations[lang][element.id];
+
+                }
+            });
+        }
+
+        selectLanguage.addEventListener('change', () => {
+            const selectedLang = selectLanguage.value;
+            localStorage.setItem('selectedLang', selectedLang);
+            translatePage(selectedLang);
+        });
+
+
+        detailsElements.forEach(details => {
+            const summary = details.querySelector('summary');
+            summary.style.listStyle = 'none'; 
+        });
+
+       
+        openModalButton.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        const closeButtons = document.querySelectorAll('.hystmodal__close');
+
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+        });
+
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+            
+            
+</body>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+                (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                m[i].l=1*new Date();
+                for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+                k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+                (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+                ym(51942134, "init", {
+                        clickmap:true,
+                        trackLinks:true,
+                        accurateTrackBounce:true
+                });
+            </script>
+            <noscript><div><img src="https://mc.yandex.ru/watch/51942134" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</html>
+
+
+
